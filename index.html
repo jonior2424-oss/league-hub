@@ -39,7 +39,7 @@ function stats(){
  d.races.forEach(r=>(r.results||[]).forEach((n,i)=>{const x=get(n);x.pts+=p[i]||0;x.starts++;x.sum+=i+1;if(!i)x.w++;if(i<5)x.t5++}));
  return Object.values(s).sort((a,b)=>b.pts-a.pts||b.w-a.w);
 }
-const standingsUpdated=()=>card("Standings last updated Dec 28, 2026 at 10:14 PM EST · through Dover.");
+const standingsUpdated=()=>card("Standings last updated Dec 28, 2026 at 5:14 PM EST · through Dover.");
 function pointRows(){
  const rows=[[1,"8/33","Santiago Acosta","KBM",235,0],[2,"22","Joseph Montiel","Penske",192,43],[3,"2","Brad Lecount","Penske",190,45],[4,"21","Nelson Rodriguez","Penske",188,47],[5,"5","Devon Legg","HMS",150,85],[6,"17","Dalton","RFK",141,94],[7,"24","Don Baker","DuPont",133,102],[8,"9","Jared Berzowski","HMS",128,107],[9,"51","Jackson","KBM",113,122],[10,"12","—","—",57,178],[11,"18","—","—",40,195],[12,"6","—","—",31,204]];
  const byDriver=Object.fromEntries(stats().map(x=>[x.n,x]));
