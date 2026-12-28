@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Racing League Hub</title>
+<meta name="claude:search" content="A racing league website with points standings, wins, race finishing positions, driver stats, track schedule, stream links, updates and a rule book. Admins enter results and the tables update. Dark asphalt look with yellow accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#17181a;--mut:#666;--line:#ddd;--acc:#ffd100;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111214;--card:#1c1e21;--ink:#f2f2f2;--mut:#a0a3a8;--line:#33363b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111214;--card:#1c1e21;--ink:#f2f2f2;--mut:#a0a3a8;--line:#33363b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:14px}
+h1{font-style:italic;text-transform:uppercase;border-bottom:6px solid var(--acc);margin:4px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button.on{background:var(--acc);color:#111}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;overflow-x:auto;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+input,textarea{box-sizing:border-box;width:100%;font:inherit;margin:4px 0 10px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+a{color:inherit}small,#msg{color:var(--mut)}
+</style>
+<main><h1>League Hub</h1><div class="c"><a href="https://youtube.com/@cataway75/live" target="_blank" rel="noopener">▶ Watch live (Car 24)</a>
+<a href="https://www.instagram.com/ace_hardware_racing_series" target="_blank" rel="noopener" style="color:#2f8cff;text-decoration:underline">League Instagram page</a>
+<a href="https://www.instagram.com/dupontmotorsports" target="_blank" rel="noopener">DuPont Motorsports Instagram</a></div><nav></nav><div id="view"></div><p><small>Unofficial fan-run gaming league. Not affiliated with, sponsored by or endorsed by DuPont, NASCAR, any race team or game publisher. All names and trademarks belong to their owners.</small></p></main>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const tabs=["Updates","Points","Wins","Results","Drivers","Tracks","Streams","Rules"];
+let tab="Updates",d={drivers:["Joseph Montiel","Brad Lecount","Nelson Rodriguez","Santiago Acosta","Jaquam","Jared Berzowski","Don Baker","Dakota Jones","Devon Legg","Dalton"],races:[],updates:[],rules:"NO INTENTIONAL WRECKING\nAny wreck deemed to have intent behind it will result in a -15 point deduction and could potentially result in a suspension if deemed reckless enough.\n\nRACE MANIPULATION\nManipulation of a race in any form will result in a -10 point deduction and could also result in a potential suspension if deemed severe enough. Situations like creating cautions intentionally fall under this category.\n\nRECKLESS DRIVING\nCases of reckless driving could differ from different situations. Sometimes it could be seen as simply a mistake or other times be seen as a punishable offense which could result in a -8 point deduction. It is unlikely reckless driving could result in a potential suspension but not entirely impossible.\n\nYELLOW LINE\nYellow line officiating will be more strict at pack racing tracks but in some scenarios could be enforced at other tracks if deemed necessary. Advancing your position below the yellow line will result in a last car on the lead lap finish.\n\nOVERTIME\nIf a caution comes out before the leader takes the white flag, the race will head to overtime (if the game does not automatically throw the caution, the 2 or more drivers involved in the wreck need to tell the rest of the field that there is an incident and that there needs to be a caution. Also, if the field needs to start a new lobby for overtime they can). The field will have 3 opportunities at overtime. On the 3rd overtime, no matter what happens the race will end even if the leader doesn't take the white flag.\n\nSETUPS\nAll advanced setups are completely banned from all league events unless told otherwise. This includes for practice and qualifying. The only approved adjustments in race are wedge changes and tire air pressures.\n\nRACE POSTPONEMENTS\nIf 3 or more drivers cannot make an event for whatever reason, the race has to be postponed to another date. For The Chase races, all drivers a part of The Chase have to be in the race for the race to happen.\n\nBLACK FLAGS\nIf black flagged, you have to do a pass through penalty within 5 laps of the black flag coming out. If you do not, you are at risk of being disqualified from the event. If a driver is wrongfully handed a black flag from the game itself, they are allowed to continue running where they were as if the black flag never happened. If the driver loses laps due to that during the stages, a new lobby will need to be made at the end of said stage to allow the driver to get their laps back.\n\nTIEBREAKERS\nIn the situation where there is a tie in points between 2 or more drivers, the first tiebreaker would be race wins. If that does not break the tie, it would then go by worst finish on the season. The driver with the worst finish of the drivers in said tiebreaker would lose the tiebreaker.",points:"",
+history:"Joseph Montiel:55,Brad Lecount:28,Brady Matthews:25,Nelson Rodriguez:25,Santiago Acosta:22,Riley Bennett:21,Jaquam:13,Kent Robinson:10,Jared Berzowski:8,Don Baker:8,Hunter Gilreath:7,Dakota Jones:7,Parker Davis:4,Tommy Fletcher:3,Hector Daniel:2,Devon Legg:1,Anthony Tassone:1".replaceAll(",","\n"),
+cars:"1:14,2:3,3:4,4:8,5:7,6:1,07:3,7:2,8:8,9:30,10:6,11:12,12:2,14:5,15:1,17:7,18:13,19:7,20:2,21:9,22:1,23:2,24:33,26:1,31:1,33:3,34:1,40:1,41:6,43:1,45:2,48:4,51:4,54:10,62:5,64:3,65:4,77:6,88:6,99:2".replaceAll(",","\n")};
+const pairs=t=>t.split("\n").filter(Boolean).map(l=>{const i=l.lastIndexOf(":");return[l.slice(0,i).trim(),Number(l.slice(i+1))||0]});
+function allTime(){const w=Object.fromEntries(pairs(d.history));d.races.forEach(r=>{const n=r.results?.[0];if(n)w[n]=(w[n]||0)+1});return Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([n,c])=>[n,d.drivers.includes(n)?"✓":"",c])}
+const card=h=>`<div class="c">${h}</div>`;
+const table=(h,r)=>card(r.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${E(x)}</td>`).join("")}</tr>`).join("")}</table>`:"Nothing here yet.");
+function stats(){
+ const p=d.points?d.points.split(",").map(Number):[55,...Array.from({length:39},(_,i)=>Math.max(35-i,1))];
+ const s={};const get=n=>s[n]||(s[n]={n,pts:0,starts:0,w:0,t5:0,sum:0});
+ d.drivers.forEach(get);
+ d.races.forEach(r=>(r.results||[]).forEach((n,i)=>{const x=get(n);x.pts+=p[i]||0;x.starts++;x.sum+=i+1;if(!i)x.w++;if(i<5)x.t5++}));
+ return Object.values(s).sort((a,b)=>b.pts-a.pts||b.w-a.w);
+}
+const views={
+ Updates:()=>d.updates.length?d.updates.map(u=>card(`<small>${E(u.date)}</small>\n${E(u.text)}`)).join(""):card("No updates yet."),
+ Points:()=>"<h3>Current points</h3>"+table(["#","Car","Driver","Team","Points","Behind"],[[1, "8/33", "Santiago Acosta", "KBM", 235, 0], [2, "22", "Joseph Montiel", "Penske", 192, 43], [3, "2", "Brad Lecount", "Penske", 190, 45], [4, "21", "Nelson Rodriguez", "Penske", 188, 47], [5, "5", "Devon Legg", "HMS", 150, 85], [6, "17", "Dalton", "RFK", 141, 94], [7, "24", "Don Baker", "DuPont", 133, 102], [8, "9", "Jared Berzowski", "HMS", 128, 107], [9, "51", "Jaquam", "KBM", 113, 122], [10, "12", "—", "—", 57, 178], [11, "18", "—", "—", 40, 195], [12, "6", "—", "—", 31, 204]]),
+ Wins:()=>"<h3>All-time Cup wins (points races only)</h3>"+table(["Driver","Active","Wins"],allTime())+"<h3>Wins by car number</h3>"+table(["Car","Wins"],pairs(d.cars)),
+ Results:()=>d.races.filter(r=>r.results?.length).map(r=>`<h3>${E(r.track)}</h3>`+table(["Pos","Driver"],r.results.map((n,i)=>[i+1,n]))).join("")||card("No results yet."),
+ Drivers:()=>table(["Driver","Starts","Wins","Top 5","Avg finish","Points"],stats().map(x=>[x.n,x.starts,x.w,x.t5,x.starts?(x.sum/x.starts).toFixed(1):"—",x.pts])),
+ Tracks:()=>"<h3>Schedule</h3>"+table(["Race","Track","Winner"],[["✅", "Clash @ Daytona", "—"], ["✅ 0", "Duel(s) at Daytona", "—"], ["✅ 1", "Daytona", "—"], ["✅ 2", "Phoenix", "—"], ["✅ 3", "Las Vegas", "—"], ["✅ 4", "Kansas", "—"], ["✅ 5", "Atlanta", "—"], ["✅ 6", "Martinsville", "—"], ["✅ 7", "Bristol", "—"], ["✅ 8", "Texas", "—"], ["✅ 9", "Iowa", "—"], ["✅ 10", "Talladega", "—"], ["✅ 11", "All-Star Race @ San Diego (can change)", "—"], ["✅ 12", "Charlotte", "—"], ["✅ 13", "Pocono", "—"], ["✅ 14", "Dover", "—"], ["➡️ 15 NEXT", "Indianapolis", "—"], ["16", "Watkins Glen", "—"], ["17", "Michigan", "—"], ["18", "Daytona", "—"]])+"<h3>The Chase</h3>"+table(["Race","Track","Winner"],[["19", "Chicagoland", "—"], ["20", "Gateway", "—"], ["21", "North Wilkesboro", "—"], ["22", "Atlanta", "—"], ["23", "Darlington", "—"], ["24", "Bristol (night race)", "—"], ["25", "Las Vegas", "—"], ["26", "Kansas", "—"], ["27", "Nashville", "—"], ["28", "Homestead-Miami (finale)", "—"]]),
+ Streams:()=>card(`<a href="https://youtube.com/@cataway75/live" target="_blank" rel="noopener">▶ Watch Car 24 live</a>
+<a href="https://youtube.com/@cataway75" target="_blank" rel="noopener">Car 24 YouTube channel</a>`)+d.races.filter(r=>/^https:\/\//.test(r.stream)).map(r=>card(`<a href="${E(r.stream)}" target="_blank" rel="noopener">▶ ${E(r.track)}</a>`)).join(""),
+ Rules:()=>card(E(d.rules)||"Rule book coming soon.")
+};
+function draw(){
+ $("nav").innerHTML=tabs.map(t=>`<button class="${t==tab?"on":""}" data-t="${t}">${t}</button>`).join("");
+ $("#view").innerHTML=views[tab]();
+}
+document.onclick=e=>{const {t}=e.target.dataset||{};if(t){tab=t;draw()}};
+draw();
+</script>
