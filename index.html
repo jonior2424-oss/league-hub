@@ -20,7 +20,9 @@ a{color:inherit}small,#msg{color:var(--mut)}
 </style>
 <main><h1>League Hub</h1><p><small id="upd"></small></p><div class="c"><a href="https://youtube.com/@cataway75/live" target="_blank" rel="noopener">▶ Watch live (Car 24)</a>
 <a href="https://www.instagram.com/ace_hardware_racing_series" target="_blank" rel="noopener" style="color:#2f8cff;text-decoration:underline">League Instagram page</a>
-<a href="https://www.instagram.com/dupontmotorsports" target="_blank" rel="noopener">DuPont Motorsports Instagram</a></div><nav></nav><div id="view"></div><p><small>Unofficial fan-run gaming league. Not affiliated with, sponsored by or endorsed by DuPont, NASCAR, any race team or game publisher. All names and trademarks belong to their owners.</small></p></main>
+<a href="https://www.instagram.com/dupontmotorsports" target="_blank" rel="noopener">DuPont Motorsports Instagram</a>
+<a href="https://www.instagram.com/jm_cup_series_memes?gwpx=bm4zbm50b2RyZzEz" target="_blank" rel="noopener">League meme account</a>
+<a href="https://www.instagram.com/rcmracingofficial?knvt=MWhuemxjNTNsM2o2OA==" target="_blank" rel="noopener">RCM Racing Instagram</a></div><nav></nav><div id="view"></div><p><small>Unofficial fan-run gaming league. Not affiliated with, sponsored by or endorsed by DuPont, NASCAR, any race team or game publisher. All names and trademarks belong to their owners.</small></p></main>
 <script>
 const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const tabs=["Updates","Points","Wins","Results","Drivers","Tracks","Streams","Rules"];
@@ -46,7 +48,9 @@ const views={
  Drivers:()=>table(["Driver","Starts","Wins","Top 5","Avg finish","Points"],stats().map(x=>[x.n,x.starts,x.w,x.t5,x.starts?(x.sum/x.starts).toFixed(1):"—",x.pts])),
  Tracks:()=>"<h3>Schedule</h3>"+table(["Race","Track","Winner"],[["✅", "Clash @ Daytona", "—"], ["✅ 0", "Duel(s) at Daytona", "—"], ["✅ 1", "Daytona", "—"], ["✅ 2", "Phoenix", "—"], ["✅ 3", "Las Vegas", "—"], ["✅ 4", "Kansas", "—"], ["✅ 5", "Atlanta", "—"], ["✅ 6", "Martinsville", "—"], ["✅ 7", "Bristol", "—"], ["✅ 8", "Texas", "—"], ["✅ 9", "Iowa", "—"], ["✅ 10", "Talladega", "—"], ["✅ 11", "All-Star Race @ San Diego (can change)", "—"], ["✅ 12", "Charlotte", "—"], ["✅ 13", "Pocono", "—"], ["✅ 14", "Dover", "—"], ["➡️ 15 NEXT", "Indianapolis", "—"], ["16", "Watkins Glen", "—"], ["17", "Michigan", "—"], ["18", "Daytona", "—"]])+"<h3>The Chase</h3>"+table(["Race","Track","Winner"],[["19", "Chicagoland", "—"], ["20", "Gateway", "—"], ["21", "North Wilkesboro", "—"], ["22", "Atlanta", "—"], ["23", "Darlington", "—"], ["24", "Bristol (night race)", "—"], ["25", "Las Vegas", "—"], ["26", "Kansas", "—"], ["27", "Nashville", "—"], ["28", "Homestead-Miami (finale)", "—"]]),
  Streams:()=>card(`<a href="https://youtube.com/@cataway75/live" target="_blank" rel="noopener">▶ Watch Car 24 live</a>
-<a href="https://youtube.com/@cataway75" target="_blank" rel="noopener">Car 24 YouTube channel</a>`)+d.races.filter(r=>/^https:\/\//.test(r.stream)).map(r=>card(`<a href="${E(r.stream)}" target="_blank" rel="noopener">▶ ${E(r.track)}</a>`)).join(""),
+<a href="https://youtube.com/@cataway75" target="_blank" rel="noopener">Car 24 YouTube channel</a>
+<a href="https://youtube.com/@dalt12._mal?si=JC71op4JI4TKOEit" target="_blank" rel="noopener">Dalton YouTube channel</a>
+<a href="https://youtube.com/@nascarjared?si=c6JIeMERDwfF1Pkz" target="_blank" rel="noopener">Jared YouTube channel</a>`)+d.races.filter(r=>/^https:\/\//.test(r.stream)).map(r=>card(`<a href="${E(r.stream)}" target="_blank" rel="noopener">▶ ${E(r.track)}</a>`)).join(""),
  Rules:()=>card(E(d.rules)||"Rule book coming soon.")
 };
 function draw(){
