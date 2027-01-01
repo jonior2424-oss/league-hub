@@ -50,7 +50,7 @@ function pointRows(){
 const views={
  Updates:()=>d.updates.length?d.updates.map(u=>card(`<small>${E(u.date)}</small>\n${E(u.text)}`)).join(""):card("No updates yet."),
  Points:()=>standingsUpdated()+"<h3>Current points</h3>"+table(["#","Car","Driver","Team","Points","Behind","Starts","Top 5","Avg finish"],pointRows()),
- Wins:()=>standingsUpdated()+"<h3>All-time Cup wins (points races only)</h3>"+table(["Driver","Active","Wins"],allTime())+"<h3>Wins by car number</h3>"+table(["Car","Wins"],pairs(d.cars)),
+ Wins:()=>card("Wins list is up to date through Dover.")+"<h3>All-time Cup wins (points races only)</h3>"+table(["Driver","Active","Wins"],allTime())+"<h3>Wins by car number</h3>"+table(["Car","Wins"],pairs(d.cars)),
  Results:()=>d.races.filter(r=>r.results?.length).map(r=>`<h3>${E(r.track)}</h3>`+table(["Pos","Driver"],r.results.map((n,i)=>[i+1,n]))).join("")||card("No results yet."),
  "Meet the drivers":()=>card("Driver profiles coming soon."),
  "Meet the teams":()=>card("Team profiles coming soon."),
