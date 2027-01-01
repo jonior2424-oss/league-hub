@@ -52,7 +52,18 @@ const views={
  Points:()=>standingsUpdated()+"<h3>Current points</h3>"+table(["#","Car","Driver","Team","Points","Behind","Starts","Top 5","Avg finish"],pointRows()),
  Wins:()=>card("Wins list is up to date through Dover.")+"<h3>All-time Cup wins (points races only)</h3>"+table(["Driver","Active","Wins"],allTime())+"<h3>Wins by car number</h3>"+table(["Car","Wins"],pairs(d.cars)),
  Results:()=>d.races.filter(r=>r.results?.length).map(r=>`<h3>${E(r.track)}</h3>`+table(["Pos","Driver"],r.results.map((n,i)=>[i+1,n]))).join("")||card("No results yet."),
- "Meet the drivers":()=>card("Driver profiles coming soon."),
+ "Meet the drivers":()=>"<h3>Brad Lecount</h3><h4>Season-by-season finishes and wins</h4>"+table(["Season","Results"],[
+ ["S1","Winless"],
+ ["S2","1st Talladega"],
+ ["S3","Winless"],
+ ["S4","2nd Coke 600 (Crown Jewel); 3rd Bristol"],
+ ["S5","4th Michigan; 5th Richmond; 6th Auto Club"],
+ ["S7","7th Texas; 8th Darlington (Crown Jewel); 9th Coke 600 x2 (Crown Jewel); 10th Indy (Crown Jewel); 11th Richmond x2; 12th New Hampshire"],
+ ["S8","13th Martinsville; 14th Vegas; 15th Pocono; 16th Kansas"],
+ ["S9","17th Texas; 18th Talladega x2; 19th Michigan x2; 20th Homestead-Miami; 21st Vegas x2"],
+ ["S10","22nd Kansas x2; 23rd Martinsville x2; 24th Dover; 25th Charlotte x3 (Champion)"],
+ ["S11","26th Kansas x3; 27th Bristol x2; 28th Talladega x3; All-Star win (San Diego)"]
+ ]),
  "Meet the teams":()=>card("Team profiles coming soon."),
  Tracks:()=>"<h3>Schedule</h3>"+table(["Race","Track","Winner"],[["✅", "Clash @ Daytona", "—"], ["✅ 0", "Duel(s) at Daytona", "—"], ["✅ 1", "Daytona", "—"], ["✅ 2", "Phoenix", "—"], ["✅ 3", "Las Vegas", "—"], ["✅ 4", "Kansas", "—"], ["✅ 5", "Atlanta", "—"], ["✅ 6", "Martinsville", "—"], ["✅ 7", "Bristol", "—"], ["✅ 8", "Texas", "—"], ["✅ 9", "Iowa", "—"], ["✅ 10", "Talladega", "—"], ["✅ 11", "All-Star Race @ San Diego (can change)", "—"], ["✅ 12", "Charlotte", "—"], ["✅ 13", "Pocono", "—"], ["✅ 14", "Dover", "—"], ["➡️ 15 NEXT", "Indianapolis", "—"], ["16", "Watkins Glen", "—"], ["17", "Michigan", "—"], ["18", "Daytona", "—"]])+"<h3>The Chase</h3>"+table(["Race","Track","Winner"],[["19", "Chicagoland", "—"], ["20", "Gateway", "—"], ["21", "North Wilkesboro", "—"], ["22", "Atlanta", "—"], ["23", "Darlington", "—"], ["24", "Bristol (night race)", "—"], ["25", "Las Vegas", "—"], ["26", "Kansas", "—"], ["27", "Nashville", "—"], ["28", "Homestead-Miami (finale)", "—"]]),
  Streams:()=>card(`<a href="https://youtube.com/@cataway75/live" target="_blank" rel="noopener">▶ Watch Don #24 Live</a>
